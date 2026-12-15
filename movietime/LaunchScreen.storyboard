@@ -3,7 +3,6 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
-        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -17,12 +16,11 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="film.stack" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Lgo-Im-001">
-                                <rect key="frame" x="156.66666666666666" y="386.66666666666669" width="80" height="79"/>
-                                <color key="tintColor" name="AccentColor"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="LogoMark" translatesAutoresizingMaskIntoConstraints="NO" id="Lgo-Im-001">
+                                <rect key="frame" x="148.66666666666666" y="378" width="96" height="96"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="80" id="Lgo-Wd-001"/>
-                                    <constraint firstAttribute="height" constant="80" id="Lgo-Ht-001"/>
+                                    <constraint firstAttribute="width" constant="96" id="Lgo-Wd-001"/>
+                                    <constraint firstAttribute="height" constant="96" id="Lgo-Ht-001"/>
                                 </constraints>
                             </imageView>
                         </subviews>
@@ -40,10 +38,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="film.stack" catalog="system" width="128" height="100"/>
-        <namedColor name="AccentColor">
-            <color red="0.0" green="0.45098039215686275" blue="0.60392156862745094" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
+        <image name="LogoMark" width="96" height="96"/>
         <namedColor name="Background">
             <color red="0.96078431372549022" green="0.95294117647058818" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
