@@ -10,7 +10,15 @@ import Foundation
 struct TMDBClient {
     private let session: URLSession
 
-    init(session: URLSession = .shared) {
+    /// Shared by every client. Gives up after 15 s instead of the default 60 s,
+    /// so on a bad network the user sees the error screen instead of a spinner.
+    private static let defaultSession: URLSession = {
+        let configuration = URLSessionConfiguration.default
+        configuration.timeoutIntervalForRequest = 15
+        return URLSession(configuration: configuration)
+    }()
+
+    init(session: URLSession = TMDBClient.defaultSession) {
         self.session = session
     }
 
