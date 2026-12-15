@@ -14,6 +14,9 @@ final class CatalogViewController: UIViewController {
 
     // MARK: - Properties
 
+    /// Segue from a cell to DetailViewController, set in Catalog.storyboard.
+    private let showDetailSegue = "showDetail"
+
     private let client = TMDBClient()
     private var items: [any MediaItem] = []
 
@@ -27,6 +30,19 @@ final class CatalogViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         loadItems()
+    }
+
+    // MARK: - Navigation
+
+    /// Passes the tapped item forward to the detail screen.
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard segue.identifier == showDetailSegue,
+              let detail = segue.destination as? DetailViewController,
+              let cell = sender as? UICollectionViewCell,
+              let indexPath = collectionView.indexPath(for: cell) else {
+            return
+        }
+        detail.item = items[indexPath.item]
     }
 
     // MARK: - Data

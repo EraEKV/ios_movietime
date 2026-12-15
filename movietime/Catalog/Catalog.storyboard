@@ -93,6 +93,7 @@
                                             <outlet property="ratingLabel" destination="Cel-Rtg-001" id="Cel-ORt-001"/>
                                             <outlet property="subtitleLabel" destination="Cel-Sub-001" id="Cel-OSb-001"/>
                                             <outlet property="titleLabel" destination="Cel-Ttl-001" id="Cel-OTt-001"/>
+                                            <segue destination="Det-Ref-001" kind="show" identifier="showDetail" id="Cel-SgD-001"/>
                                         </connections>
                                     </collectionViewCell>
                                 </cells>
@@ -120,6 +121,14 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Cat-FR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="0" y="0"/>
+        </scene>
+        <!--Detail-->
+        <scene sceneID="Det-RScn-001">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Detail" id="Det-Ref-001" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Det-RFR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="600" y="0"/>
         </scene>
     </scenes>
     <resources>
