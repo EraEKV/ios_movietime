@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D0A1B20130D30000000000B1 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = D0A1B20230D30000000000B2 /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		6805699C30D16F9400E96738 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -67,6 +71,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D0A1B20130D30000000000B1 /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,6 +142,7 @@
 			);
 			name = movietime;
 			packageProductDependencies = (
+				D0A1B20230D30000000000B2 /* Kingfisher */,
 			);
 			productName = movietime;
 			productReference = 6805698530D16F9300E96738 /* movietime.app */;
@@ -220,6 +226,9 @@
 			);
 			mainGroup = 6805697C30D16F9300E96738;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D0A1B20330D30000000000B3 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6805698630D16F9300E96738 /* Products */;
 			projectDirPath = "";
@@ -603,6 +612,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D0A1B20330D30000000000B3 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D0A1B20230D30000000000B2 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D0A1B20330D30000000000B3 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6805697D30D16F9300E96738 /* Project object */;
 }
