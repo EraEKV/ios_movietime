@@ -98,15 +98,6 @@
 			);
 			sourceTree = "<group>";
 		};
-		C0F1A00330D20000000000A3 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				C0F1A00130D20000000000A1 /* Base.xcconfig */,
-				C0F1A00230D20000000000A2 /* Secrets.example.xcconfig */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
 		6805698630D16F9300E96738 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -115,6 +106,15 @@
 				680569A530D16F9400E96738 /* movietimeUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C0F1A00330D20000000000A3 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C0F1A00130D20000000000A1 /* Base.xcconfig */,
+				C0F1A00230D20000000000A2 /* Secrets.example.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -305,8 +305,8 @@
 				DEVELOPMENT_TEAM = 595TM8B9B4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = movietime/Info.plist;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Movietime;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -337,8 +337,8 @@
 				DEVELOPMENT_TEAM = 595TM8B9B4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = movietime/Info.plist;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Movietime;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
