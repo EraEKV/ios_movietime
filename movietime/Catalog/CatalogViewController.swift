@@ -5,12 +5,32 @@
 
 import UIKit
 
-/// Screen 1: grid of popular movies loaded from TMDB.
+/// Screen 1: grid of movies or series from TMDB, with search.
 final class CatalogViewController: UIViewController {
+
+    /// What the screen shows. Every change goes through `render(_:)`.
+    private enum State {
+        case loading
+        case loaded([any MediaItem])
+        case empty(query: String)
+        case failed(APIError)
+    }
 
     // MARK: - Outlets
 
+    @IBOutlet private weak var searchBar: UISearchBar!
+    @IBOutlet private weak var kindControl: UISegmentedControl!
     @IBOutlet private weak var collectionView: UICollectionView!
+
+    @IBOutlet private weak var loadingView: UIStackView!
+    @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet private weak var loadingLabel: UILabel!
+
+    @IBOutlet private weak var messageView: UIStackView!
+    @IBOutlet private weak var messageImageView: UIImageView!
+    @IBOutlet private weak var messageTitleLabel: UILabel!
+    @IBOutlet private weak var messageLabel: UILabel!
+    @IBOutlet private weak var retryButton: UIButton!
 
     // MARK: - Properties
 
@@ -20,10 +40,26 @@ final class CatalogViewController: UIViewController {
     private let client = TMDBClient()
     private var items: [any MediaItem] = []
 
+    /// Grows with every request; an answer for an older request is ignored,
+    /// so a slow response can't overwrite a newer one.
+    private var latestRequestID = 0
+
     /// Grid of 3 columns; the rest (insets, spacing) is set in the storyboard.
     private let columns: CGFloat = 3
     /// Title + subtitle under the poster.
     private let captionHeight: CGFloat = 44
+
+    /// Segment order in the storyboard matches MediaKind.allCases: Movies, Series.
+    private var selectedKind: MediaKind {
+        let kinds = MediaKind.allCases
+        return kinds.indices.contains(kindControl.selectedSegmentIndex)
+            ? kinds[kindControl.selectedSegmentIndex]
+            : .movie
+    }
+
+    private var currentQuery: String {
+        (searchBar.text ?? "").trimmingCharacters(in: .whitespaces)
+    }
 
     // MARK: - Lifecycle
 
@@ -45,19 +81,113 @@ final class CatalogViewController: UIViewController {
         detail.item = items[indexPath.item]
     }
 
+    // MARK: - Actions
+
+    @IBAction private func kindChanged(_ sender: UISegmentedControl) {
+        loadItems()
+    }
+
+    @IBAction private func retryTapped(_ sender: UIButton) {
+        loadItems()
+    }
+
     // MARK: - Data
 
+    /// Popular items when the search field is empty, search results otherwise.
     private func loadItems() {
-        client.fetchPopular(kind: .movie) { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case .success(let items):
-                self.items = items
-                self.collectionView.reloadData()
-            case .failure:
-                self.items = []
-                self.collectionView.reloadData()
-            }
+        render(.loading)
+        latestRequestID += 1
+        let requestID = latestRequestID
+        let query = currentQuery
+
+        let completion: (Result<[any MediaItem], APIError>) -> Void = { [weak self] result in
+            guard let self, requestID == self.latestRequestID else { return }
+            self.handle(result, query: query)
+        }
+
+        if query.isEmpty {
+            client.fetchPopular(kind: selectedKind, completion: completion)
+        } else {
+            client.search(query, kind: selectedKind, completion: completion)
+        }
+    }
+
+    private func handle(_ result: Result<[any MediaItem], APIError>, query: String) {
+        switch result {
+        case .success(let items) where items.isEmpty:
+            render(.empty(query: query))
+        case .success(let items):
+            render(.loaded(items))
+        case .failure(let error):
+            render(.failed(error))
+        }
+    }
+
+    // MARK: - Rendering
+
+    private func render(_ state: State) {
+        loadingView.isHidden = true
+        messageView.isHidden = true
+        collectionView.isHidden = true
+        activityIndicator.stopAnimating()
+
+        switch state {
+        case .loading:
+            loadingLabel.text = "Loading \(selectedKind.title.lowercased())…"
+            loadingView.isHidden = false
+            activityIndicator.startAnimating()
+
+        case .loaded(let items):
+            self.items = items
+            collectionView.reloadData()
+            collectionView.isHidden = false
+            scrollToTop()
+
+        case .empty(let query):
+            showMessage(
+                symbol: "magnifyingglass",
+                title: "Nothing found",
+                text: "No \(selectedKind.title.lowercased()) match “\(query)”.",
+                showsRetry: false
+            )
+
+        case .failed(let error):
+            showMessage(
+                symbol: "wifi.slash",
+                title: "Couldn’t load \(selectedKind.title.lowercased())",
+                text: error.message,
+                showsRetry: true
+            )
+        }
+    }
+
+    private func showMessage(symbol: String, title: String, text: String, showsRetry: Bool) {
+        messageImageView.image = UIImage(systemName: symbol)
+        messageTitleLabel.text = title
+        messageLabel.text = text
+        retryButton.isHidden = !showsRetry
+        messageView.isHidden = false
+    }
+
+    private func scrollToTop() {
+        guard !items.isEmpty else { return }
+        collectionView.scrollToItem(at: IndexPath(item: 0, section: 0), at: .top, animated: false)
+    }
+}
+
+// MARK: - UISearchBarDelegate
+
+extension CatalogViewController: UISearchBarDelegate {
+
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        searchBar.resignFirstResponder()
+        loadItems()
+    }
+
+    /// The clear (x) button empties the field: go back to popular items.
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        if searchText.isEmpty {
+            loadItems()
         }
     }
 }
