@@ -17,15 +17,24 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Movietime" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Head-001">
+                                <rect key="frame" x="16" y="63" width="361" height="40.666666666666664"/>
+                                <accessibility key="accessibilityConfiguration">
+                                    <accessibilityTraits key="traits" header="YES"/>
+                                </accessibility>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                <color key="textColor" name="TextPrimary"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                             <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Srch-001">
-                                <rect key="frame" x="8" y="155" width="377" height="56"/>
+                                <rect key="frame" x="8" y="107.66666666666667" width="377" height="56"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="search"/>
                                 <connections>
                                     <outlet property="delegate" destination="Cat-VC-001" id="Cat-OSd-001"/>
                                 </connections>
                             </searchBar>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Seg-001">
-                                <rect key="frame" x="16" y="215" width="361" height="32"/>
+                                <rect key="frame" x="16" y="171.66666666666666" width="361" height="32"/>
                                 <segments>
                                     <segment title="Movies"/>
                                     <segment title="Series"/>
@@ -35,7 +44,7 @@
                                 </connections>
                             </segmentedControl>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="onDrag" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-CV-001">
-                                <rect key="frame" x="0.0" y="255" width="393" height="597"/>
+                                <rect key="frame" x="0.0" y="215.66666666666666" width="393" height="636.33333333333337"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="20" minimumInteritemSpacing="10" id="Cat-Flow-001">
                                     <size key="itemSize" width="113" height="214"/>
@@ -121,7 +130,7 @@
                                 </connections>
                             </collectionView>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Load-001">
-                                <rect key="frame" x="40" y="520" width="313" height="67"/>
+                                <rect key="frame" x="40" y="500.33333333333331" width="313" height="67"/>
                                 <subviews>
                                     <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Spin-001">
                                         <rect key="frame" x="138" y="0.0" width="37" height="37"/>
@@ -138,7 +147,7 @@
                                 </constraints>
                             </stackView>
                             <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-Msg-001">
-                                <rect key="frame" x="40" y="470.5" width="313" height="166"/>
+                                <rect key="frame" x="40" y="450.83333333333331" width="313" height="166"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="wifi.slash" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-MsIm-001">
                                         <rect key="frame" x="134.5" y="0.0" width="44" height="44"/>
@@ -184,13 +193,16 @@
                         <viewLayoutGuide key="safeArea" id="Cat-Safe-001"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="Cat-Srch-001" firstAttribute="top" secondItem="Cat-Safe-001" secondAttribute="top" id="Cat-SrT-001"/>
+                            <constraint firstItem="Cat-Head-001" firstAttribute="top" secondItem="Cat-Safe-001" secondAttribute="top" constant="4" id="Cat-HdT-001"/>
+                            <constraint firstItem="Cat-Head-001" firstAttribute="leading" secondItem="Cat-Safe-001" secondAttribute="leading" constant="16" id="Cat-HdL-001"/>
+                            <constraint firstItem="Cat-Safe-001" firstAttribute="trailing" secondItem="Cat-Head-001" secondAttribute="trailing" constant="16" id="Cat-HdR-001"/>
+                            <constraint firstItem="Cat-Srch-001" firstAttribute="top" secondItem="Cat-Head-001" secondAttribute="bottom" constant="4" id="Cat-SrT-001"/>
                             <constraint firstItem="Cat-Srch-001" firstAttribute="leading" secondItem="Cat-Safe-001" secondAttribute="leading" constant="8" id="Cat-SrL-001"/>
                             <constraint firstItem="Cat-Safe-001" firstAttribute="trailing" secondItem="Cat-Srch-001" secondAttribute="trailing" constant="8" id="Cat-SrR-001"/>
-                            <constraint firstItem="Cat-Seg-001" firstAttribute="top" secondItem="Cat-Srch-001" secondAttribute="bottom" constant="4" id="Cat-SgT-001"/>
+                            <constraint firstItem="Cat-Seg-001" firstAttribute="top" secondItem="Cat-Srch-001" secondAttribute="bottom" constant="8" id="Cat-SgT-001"/>
                             <constraint firstItem="Cat-Seg-001" firstAttribute="leading" secondItem="Cat-Safe-001" secondAttribute="leading" constant="16" id="Cat-SgL-001"/>
                             <constraint firstItem="Cat-Safe-001" firstAttribute="trailing" secondItem="Cat-Seg-001" secondAttribute="trailing" constant="16" id="Cat-SgR-001"/>
-                            <constraint firstItem="Cat-CV-001" firstAttribute="top" secondItem="Cat-Seg-001" secondAttribute="bottom" constant="8" id="Cat-CvT-001"/>
+                            <constraint firstItem="Cat-CV-001" firstAttribute="top" secondItem="Cat-Seg-001" secondAttribute="bottom" constant="12" id="Cat-CvT-001"/>
                             <constraint firstItem="Cat-Load-001" firstAttribute="leading" secondItem="Cat-View-001" secondAttribute="leading" constant="40" id="Cat-LdL-001"/>
                             <constraint firstAttribute="trailing" secondItem="Cat-Load-001" secondAttribute="trailing" constant="40" id="Cat-LdR-001"/>
                             <constraint firstItem="Cat-Load-001" firstAttribute="centerY" secondItem="Cat-CV-001" secondAttribute="centerY" id="Cat-LdY-001"/>
@@ -202,8 +214,7 @@
                             <constraint firstAttribute="bottom" secondItem="Cat-CV-001" secondAttribute="bottom" id="Cat-CvB-001"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Movietime" largeTitleDisplayMode="always" id="Cat-NvI-001"/>
-                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prefersLargeTitles="YES"/>
+                    <navigationItem key="navigationItem" title="Movietime" largeTitleDisplayMode="never" id="Cat-NvI-001"/>
                     <connections>
                         <outlet property="activityIndicator" destination="Cat-Spin-001" id="Cat-OSp-001"/>
                         <outlet property="collectionView" destination="Cat-CV-001" id="Cat-OCv-001"/>

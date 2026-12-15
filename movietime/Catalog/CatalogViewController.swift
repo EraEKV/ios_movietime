@@ -68,6 +68,19 @@ final class CatalogViewController: UIViewController {
         loadItems()
     }
 
+    /// The screen draws its own "Movietime" heading, so the bar is hidden here
+    /// and shown again for the detail screen. With the bar's large title the
+    /// heading was drawn over the detail screen during the swipe back (iOS 26).
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
+    }
+
     // MARK: - Navigation
 
     /// Passes the tapped item forward to the detail screen.
