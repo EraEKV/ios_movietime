@@ -60,16 +60,20 @@ struct TMDBClient {
         as type: T.Type,
         completion: @escaping (Result<T, APIError>) -> Void
     ) {
-        guard let apiKey = TMDB.apiKey else {
-            completion(.failure(.missingAPIKey))
+        guard let token = TMDB.accessToken else {
+            completion(.failure(.missingToken))
             return
         }
-        guard let url = endpoint.url(apiKey: apiKey) else {
+        guard let url = endpoint.url else {
             completion(.failure(.invalidURL))
             return
         }
 
-        let task = session.dataTask(with: url) { data, response, error in
+        var urlRequest = URLRequest(url: url)
+        urlRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
+
+        let task = session.dataTask(with: urlRequest) { data, response, error in
             let result = Self.decode(T.self, data: data, response: response, error: error)
             DispatchQueue.main.async {
                 completion(result)

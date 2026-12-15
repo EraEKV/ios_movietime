@@ -31,12 +31,9 @@ enum Endpoint {
         }
     }
 
-    func url(apiKey: String) -> URL? {
+    var url: URL? {
         var components = URLComponents(string: TMDB.apiBaseURL + path)
-        components?.queryItems = queryItems + [
-            URLQueryItem(name: "api_key", value: apiKey),
-            URLQueryItem(name: "language", value: "en-US")
-        ]
+        components?.queryItems = queryItems + [URLQueryItem(name: "language", value: "en-US")]
         return components?.url
     }
 }

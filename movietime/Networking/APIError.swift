@@ -6,7 +6,7 @@
 import Foundation
 
 enum APIError: Error {
-    case missingAPIKey
+    case missingToken
     case invalidURL
     case network(Error)
     case badStatus(Int)
@@ -15,8 +15,8 @@ enum APIError: Error {
     /// Text for the error state on screen.
     var message: String {
         switch self {
-        case .missingAPIKey:
-            return "TMDB API key is missing. Add it to Config/Secrets.xcconfig."
+        case .missingToken:
+            return "TMDB access token is missing. Add it to Config/Secrets.xcconfig."
         case .invalidURL:
             return "Something went wrong with the request."
         case .network:

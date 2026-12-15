@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// TMDB addresses and the API key. A case-less enum is used as a namespace:
+/// TMDB addresses and the access token. A case-less enum is used as a namespace:
 /// it can't be instantiated by mistake.
 enum TMDB {
     static let apiBaseURL = "https://api.themoviedb.org/3"
@@ -17,14 +17,15 @@ enum TMDB {
         case w500
     }
 
+    /// "API Read Access Token", sent as `Authorization: Bearer <token>`.
     /// Read from Info.plist, which gets it from Config/Secrets.xcconfig at build time.
-    /// nil when the key was not set, so the app can show an error instead of crashing.
-    static var apiKey: String? {
-        guard let key = Bundle.main.object(forInfoDictionaryKey: "TMDBAPIKey") as? String else {
+    /// nil when the token was not set, so the app can show an error instead of crashing.
+    static var accessToken: String? {
+        guard let token = Bundle.main.object(forInfoDictionaryKey: "TMDBAccessToken") as? String else {
             return nil
         }
-        let trimmed = key.trimmingCharacters(in: .whitespaces)
-        let isPlaceholder = trimmed.isEmpty || trimmed == "paste_your_key_here"
+        let trimmed = token.trimmingCharacters(in: .whitespaces)
+        let isPlaceholder = trimmed.isEmpty || trimmed == "paste_your_token_here"
         return isPlaceholder ? nil : trimmed
     }
 
