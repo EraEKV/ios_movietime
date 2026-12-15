@@ -18,9 +18,18 @@ enum MediaKind: CaseIterable {
         }
     }
 
+    /// Plural, for the segmented control and messages: "Movies".
     var title: String {
         switch self {
         case .movie: return "Movies"
+        case .series: return "Series"
+        }
+    }
+
+    /// Singular, for a single item's subtitle: "2024 · Movie".
+    var itemTitle: String {
+        switch self {
+        case .movie: return "Movie"
         case .series: return "Series"
         }
     }

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Cat-VC-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Catalog View Controller-->
+        <scene sceneID="Cat-Scn-001">
+            <objects>
+                <viewController storyboardIdentifier="CatalogViewController" id="Cat-VC-001" customClass="CatalogViewController" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Cat-View-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="onDrag" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="Cat-CV-001">
+                                <rect key="frame" x="0.0" y="155" width="393" height="697"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="20" minimumInteritemSpacing="10" id="Cat-Flow-001">
+                                    <size key="itemSize" width="113" height="214"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="16" minY="16" maxX="16" maxY="16"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PosterCell" id="Cel-Cell-001" customClass="PosterCell" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="16" width="113" height="214"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Cel-Cont-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="113" height="214"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Stk-001">
+                                                    <rect key="frame" x="0.0" y="0.0" width="113" height="207.66666666666666"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Img-001">
+                                                            <rect key="frame" x="0.0" y="0.0" width="113" height="169.66666666666666"/>
+                                                            <color key="backgroundColor" name="Fill"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" secondItem="Cel-Img-001" secondAttribute="height" multiplier="2:3" id="Cel-Asp-001"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Ttl-001">
+                                                            <rect key="frame" x="0.0" y="173.66666666666666" width="113" height="15.666666666666657"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                            <color key="textColor" name="TextPrimary"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="2024 · Movie" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Sub-001">
+                                                            <rect key="frame" x="0.0" y="193.33333333333334" width="113" height="14.333333333333343"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                            <color key="textColor" name="TextSecondary"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Bdg-001">
+                                                    <rect key="frame" x="6" y="6" width="34" height="18"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="8.4" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cel-Rtg-001">
+                                                            <rect key="frame" x="0.0" y="0.0" width="34" height="18"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
+                                                            <color key="textColor" red="0.070588235294117646" green="0.078431372549019607" blue="0.090196078431372548" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" name="RatingGood"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="34" id="Cel-BdW-001"/>
+                                                        <constraint firstAttribute="height" constant="18" id="Cel-BdH-001"/>
+                                                        <constraint firstItem="Cel-Rtg-001" firstAttribute="top" secondItem="Cel-Bdg-001" secondAttribute="top" id="Cel-RtT-001"/>
+                                                        <constraint firstItem="Cel-Rtg-001" firstAttribute="leading" secondItem="Cel-Bdg-001" secondAttribute="leading" id="Cel-RtL-001"/>
+                                                        <constraint firstAttribute="trailing" secondItem="Cel-Rtg-001" secondAttribute="trailing" id="Cel-RtR-001"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Cel-Rtg-001" secondAttribute="bottom" id="Cel-RtB-001"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="Cel-Stk-001" firstAttribute="top" secondItem="Cel-Cont-001" secondAttribute="top" id="Cel-StT-001"/>
+                                                <constraint firstItem="Cel-Stk-001" firstAttribute="leading" secondItem="Cel-Cont-001" secondAttribute="leading" id="Cel-StL-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="Cel-Stk-001" secondAttribute="trailing" id="Cel-StR-001"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Cel-Stk-001" secondAttribute="bottom" id="Cel-StB-001"/>
+                                                <constraint firstItem="Cel-Bdg-001" firstAttribute="top" secondItem="Cel-Img-001" secondAttribute="top" constant="6" id="Cel-BdT-001"/>
+                                                <constraint firstItem="Cel-Bdg-001" firstAttribute="leading" secondItem="Cel-Img-001" secondAttribute="leading" constant="6" id="Cel-BdL-001"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <connections>
+                                            <outlet property="badgeView" destination="Cel-Bdg-001" id="Cel-OBd-001"/>
+                                            <outlet property="posterImageView" destination="Cel-Img-001" id="Cel-OIm-001"/>
+                                            <outlet property="ratingLabel" destination="Cel-Rtg-001" id="Cel-ORt-001"/>
+                                            <outlet property="subtitleLabel" destination="Cel-Sub-001" id="Cel-OSb-001"/>
+                                            <outlet property="titleLabel" destination="Cel-Ttl-001" id="Cel-OTt-001"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="Cat-VC-001" id="Cat-ODs-001"/>
+                                    <outlet property="delegate" destination="Cat-VC-001" id="Cat-ODl-001"/>
+                                </connections>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Cat-Safe-001"/>
+                        <color key="backgroundColor" name="Background"/>
+                        <constraints>
+                            <constraint firstItem="Cat-CV-001" firstAttribute="top" secondItem="Cat-Safe-001" secondAttribute="top" id="Cat-CvT-001"/>
+                            <constraint firstItem="Cat-CV-001" firstAttribute="leading" secondItem="Cat-View-001" secondAttribute="leading" id="Cat-CvL-001"/>
+                            <constraint firstAttribute="trailing" secondItem="Cat-CV-001" secondAttribute="trailing" id="Cat-CvR-001"/>
+                            <constraint firstAttribute="bottom" secondItem="Cat-CV-001" secondAttribute="bottom" id="Cat-CvB-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Movietime" largeTitleDisplayMode="always" id="Cat-NvI-001"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prefersLargeTitles="YES"/>
+                    <connections>
+                        <outlet property="collectionView" destination="Cat-CV-001" id="Cat-OCv-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Cat-FR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.96078431372549022" green="0.95294117647058818" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Fill">
+            <color red="0.92549019607843142" green="0.9137254901960784" blue="0.88627450980392153" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="RatingGood">
+            <color red="0.43529411764705883" green="0.70196078431372544" blue="0.24705882352941178" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextPrimary">
+            <color red="0.086274509803921567" green="0.094117647058823528" blue="0.10980392156862745" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.29803921568627451" green="0.32156862745098042" blue="0.36078431372549019" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
