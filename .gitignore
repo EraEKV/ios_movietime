@@ -1,0 +1,15 @@
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# macOS
+.DS_Store
+
+# Secrets — never commit the real TMDB key
+Config/Secrets.xcconfig
+
+# SPM build folder (Package.resolved IS committed)
+.build/
+.swiftpm/
