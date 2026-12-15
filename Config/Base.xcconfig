@@ -1,0 +1,7 @@
+// Build settings shared by every configuration of the app target.
+// The real TMDB key is NOT stored here: it lives in Secrets.xcconfig,
+// which is git-ignored. Copy Secrets.example.xcconfig to create it.
+
+TMDB_API_KEY =
+
+#include? "Secrets.xcconfig"
