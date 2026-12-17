@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Det-VC-001">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Det-VC-001">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,41 +11,269 @@
         <!--Detail View Controller-->
         <scene sceneID="Det-Scn-001">
             <objects>
-                <viewController storyboardIdentifier="DetailViewController" id="Det-VC-001" customClass="DetailViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="DetailViewController" id="Det-VC-001" customClass="DetailViewController" customModule="movietime" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Det-View-001">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Overview" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Ovw-001">
-                                <rect key="frame" x="16" y="119" width="361" height="20.333333333333343"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" name="TextPrimary"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Scr-001">
+                                <rect key="frame" x="0.0" y="172" width="393" height="680"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Stk-001" userLabel="Content Stack">
+                                        <rect key="frame" x="16" y="16" width="361" height="1398.6666666666667"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Hdr-001" userLabel="Header Stack">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="180"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Pst-001" userLabel="Poster">
+                                                        <rect key="frame" x="0.0" y="0.0" width="120" height="180"/>
+                                                        <color key="backgroundColor" name="Fill"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" secondItem="Det-Pst-001" secondAttribute="height" multiplier="2:3" id="Det-PsA-001"/>
+                                                            <constraint firstAttribute="width" constant="120" id="Det-PsW-001"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Inf-001" userLabel="Info Stack">
+                                                        <rect key="frame" x="136" y="0.0" width="225" height="113.66666666666667"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Title" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Ttl-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="225" height="28.666666666666668"/>
+                                                                <accessibility key="accessibilityConfiguration">
+                                                                    <accessibilityTraits key="traits" header="YES"/>
+                                                                </accessibility>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                <color key="textColor" name="TextPrimary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="2024 · Movie · 2h 10m" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Sub-001">
+                                                                <rect key="frame" x="0.0" y="36.666666666666657" width="225" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                <color key="textColor" name="TextSecondary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-ScR-001" userLabel="Score Row">
+                                                                <rect key="frame" x="0.0" y="62.666666666666657" width="225" height="26"/>
+                                                                <subviews>
+                                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Bdg-001" userLabel="Score Badge">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="44" height="26"/>
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="8.4" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Scr-Lbl">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="44" height="26"/>
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="14"/>
+                                                                                <color key="textColor" name="TextPrimary"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                        <color key="backgroundColor" name="Fill"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="bottom" secondItem="Det-Scr-Lbl" secondAttribute="bottom" id="Det-BdB-001"/>
+                                                                            <constraint firstAttribute="height" constant="26" id="Det-BdH-001"/>
+                                                                            <constraint firstItem="Det-Scr-Lbl" firstAttribute="leading" secondItem="Det-Bdg-001" secondAttribute="leading" id="Det-BdL-001"/>
+                                                                            <constraint firstAttribute="trailing" secondItem="Det-Scr-Lbl" secondAttribute="trailing" id="Det-BdR-001"/>
+                                                                            <constraint firstItem="Det-Scr-Lbl" firstAttribute="top" secondItem="Det-Bdg-001" secondAttribute="top" id="Det-BdT-001"/>
+                                                                            <constraint firstAttribute="width" constant="44" id="Det-BdW-001"/>
+                                                                        </constraints>
+                                                                    </view>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="TMDB score" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Vts-001">
+                                                                        <rect key="frame" x="52" y="5.3333333333333419" width="173" height="15.666666666666664"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                        <color key="textColor" name="TextSecondary"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Drama, Crime" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Gnr-001">
+                                                                <rect key="frame" x="0.0" y="96.666666666666686" width="225" height="17"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" name="TextSecondary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tagline" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Tag-001">
+                                                <rect key="frame" x="0.0" y="204" width="361" height="19.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="italicSystem" pointSize="16"/>
+                                                <color key="textColor" name="TextSecondary"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-OvS-001" userLabel="Overview Stack">
+                                                <rect key="frame" x="0.0" y="247.33333333333334" width="361" height="51.333333333333343"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Overview" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-OvH-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
+                                                        <accessibility key="accessibilityConfiguration">
+                                                            <accessibilityTraits key="traits" header="YES"/>
+                                                        </accessibility>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                                        <color key="textColor" name="TextPrimary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Overview text" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Ovw-001">
+                                                        <rect key="frame" x="0.0" y="32" width="361" height="19.333333333333329"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                        <color key="textColor" name="TextPrimary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Card-001" userLabel="Rating Card">
+                                                <rect key="frame" x="0.0" y="322.66666666666674" width="361" height="1000"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrS-001" userLabel="Rating Card Stack">
+                                                        <rect key="frame" x="16" y="15.999999999999943" width="329" height="968"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your rating" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrH-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="329" height="862.66666666666663"/>
+                                                                <accessibility key="accessibilityConfiguration">
+                                                                    <accessibilityTraits key="traits" header="YES"/>
+                                                                </accessibility>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                <color key="textColor" name="TextPrimary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Not rated yet" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrSm-001">
+                                                                <rect key="frame" x="0.0" y="870.66666666666663" width="329" height="19.333333333333371"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <color key="textColor" name="TextPrimary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Note" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrN-001">
+                                                                <rect key="frame" x="0.0" y="898.00000000000011" width="329" height="18"/>
+                                                                <fontDescription key="fontDescription" type="italicSystem" pointSize="15"/>
+                                                                <color key="textColor" name="TextSecondary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RBtn-001">
+                                                                <rect key="frame" x="0.0" y="924.00000000000011" width="329" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="44" id="Det-RBH-001"/>
+                                                                </constraints>
+                                                                <state key="normal" title="Rate"/>
+                                                                <buttonConfiguration key="configuration" style="filled" title="Rate">
+                                                                    <color key="baseForegroundColor" name="OnAccent"/>
+                                                                </buttonConfiguration>
+                                                                <connections>
+                                                                    <segue destination="Rate-Ref-001" kind="presentation" identifier="showRate" id="Det-SgR-001"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" name="Card"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="Det-CrS-001" secondAttribute="bottom" constant="16" id="Det-CrB-001"/>
+                                                    <constraint firstItem="Det-CrS-001" firstAttribute="leading" secondItem="Det-Card-001" secondAttribute="leading" constant="16" id="Det-CrL-001"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Det-CrS-001" secondAttribute="trailing" constant="16" id="Det-CrR-001"/>
+                                                    <constraint firstItem="Det-CrS-001" firstAttribute="top" secondItem="Det-Card-001" secondAttribute="top" constant="16" id="Det-CrT-001"/>
+                                                </constraints>
+                                            </view>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-DtS-001" userLabel="Details Stack">
+                                                <rect key="frame" x="0.0" y="1346.6666666666667" width="361" height="52"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Details" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-DtH-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
+                                                        <accessibility key="accessibilityConfiguration">
+                                                            <accessibilityTraits key="traits" header="YES"/>
+                                                        </accessibility>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                                        <color key="textColor" name="TextPrimary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Load-001" userLabel="Loading View">
+                                                        <rect key="frame" x="0.0" y="32" width="361" height="20"/>
+                                                        <subviews>
+                                                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Spin-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="20" height="20"/>
+                                                            </activityIndicatorView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading details…" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-LdLb-001">
+                                                                <rect key="frame" x="28" y="1" width="333" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                <color key="textColor" name="TextSecondary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Err-001" userLabel="Error View">
+                                                        <rect key="frame" x="0.0" y="52" width="361" height="52"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Couldn’t load details." lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-ErLb-001">
+                                                                <rect key="frame" x="0.0" y="0.0" width="361" height="0.0"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                <color key="textColor" name="TextSecondary"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Rtry-001">
+                                                                <rect key="frame" x="0.0" y="8" width="361" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="44" id="Det-RtH-001"/>
+                                                                </constraints>
+                                                                <state key="normal" title="Try again"/>
+                                                                <buttonConfiguration key="configuration" style="tinted" title="Try again"/>
+                                                                <connections>
+                                                                    <action selector="retryTapped:" destination="Det-VC-001" eventType="touchUpInside" id="Det-ARt-001"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Status: Released" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Fct-001">
+                                                        <rect key="frame" x="0.0" y="52" width="361" height="0.0"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <color key="textColor" name="TextPrimary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Det-CnG-001" firstAttribute="bottom" secondItem="Det-Stk-001" secondAttribute="bottom" constant="32" id="Det-StB-001"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="leading" secondItem="Det-CnG-001" secondAttribute="leading" constant="16" id="Det-StL-001"/>
+                                    <constraint firstItem="Det-CnG-001" firstAttribute="trailing" secondItem="Det-Stk-001" secondAttribute="trailing" constant="16" id="Det-StR-001"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="top" secondItem="Det-CnG-001" secondAttribute="top" constant="16" id="Det-StT-001"/>
+                                    <constraint firstItem="Det-Stk-001" firstAttribute="width" secondItem="Det-FrG-001" secondAttribute="width" constant="-32" id="Det-StW-001"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Det-CnG-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Det-FrG-001"/>
+                            </scrollView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Det-Safe-001"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="Det-Ovw-001" firstAttribute="top" secondItem="Det-Safe-001" secondAttribute="top" constant="16" id="Det-OvT-001"/>
-                            <constraint firstItem="Det-Ovw-001" firstAttribute="leading" secondItem="Det-Safe-001" secondAttribute="leading" constant="16" id="Det-OvL-001"/>
-                            <constraint firstItem="Det-Safe-001" firstAttribute="trailing" secondItem="Det-Ovw-001" secondAttribute="trailing" constant="16" id="Det-OvR-001"/>
+                            <constraint firstAttribute="bottom" secondItem="Det-Scr-001" secondAttribute="bottom" id="Det-ScB-001"/>
+                            <constraint firstItem="Det-Scr-001" firstAttribute="leading" secondItem="Det-View-001" secondAttribute="leading" id="Det-ScL-001"/>
+                            <constraint firstAttribute="trailing" secondItem="Det-Scr-001" secondAttribute="trailing" id="Det-ScRt-001"/>
+                            <constraint firstItem="Det-Scr-001" firstAttribute="top" secondItem="Det-Safe-001" secondAttribute="top" id="Det-ScT-001"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Detail" largeTitleDisplayMode="never" id="Det-NvI-001">
-                        <barButtonItem key="rightBarButtonItem" title="Rate" id="Det-Rate-001">
-                            <connections>
-                                <segue destination="Rate-Ref-001" kind="presentation" identifier="showRate" id="Det-SgR-001"/>
-                            </connections>
-                        </barButtonItem>
-                    </navigationItem>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Det-NvI-001"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics"/>
                     <connections>
+                        <outlet property="activityIndicator" destination="Det-Spin-001" id="Det-OSp-001"/>
+                        <outlet property="badgeView" destination="Det-Bdg-001" id="Det-OBd-001"/>
+                        <outlet property="errorLabel" destination="Det-ErLb-001" id="Det-OEl-001"/>
+                        <outlet property="errorView" destination="Det-Err-001" id="Det-OEv-001"/>
+                        <outlet property="factsLabel" destination="Det-Fct-001" id="Det-OFc-001"/>
+                        <outlet property="genresLabel" destination="Det-Gnr-001" id="Det-OGn-001"/>
+                        <outlet property="loadingView" destination="Det-Load-001" id="Det-OLv-001"/>
                         <outlet property="overviewLabel" destination="Det-Ovw-001" id="Det-OOv-001"/>
+                        <outlet property="posterImageView" destination="Det-Pst-001" id="Det-OPs-001"/>
+                        <outlet property="rateButton" destination="Det-RBtn-001" id="Det-ORb-001"/>
+                        <outlet property="ratingCardView" destination="Det-Card-001" id="Det-OCd-001"/>
+                        <outlet property="ratingNoteLabel" destination="Det-CrN-001" id="Det-ORn-001"/>
+                        <outlet property="ratingSummaryLabel" destination="Det-CrSm-001" id="Det-ORs-001"/>
+                        <outlet property="scoreLabel" destination="Det-Scr-Lbl" id="Det-OSc-001"/>
+                        <outlet property="subtitleLabel" destination="Det-Sub-001" id="Det-OSb-001"/>
+                        <outlet property="taglineLabel" destination="Det-Tag-001" id="Det-OTg-001"/>
+                        <outlet property="titleLabel" destination="Det-Ttl-001" id="Det-OTt-001"/>
+                        <outlet property="votesLabel" destination="Det-Vts-001" id="Det-OVt-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Det-FR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="0" y="0"/>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
         </scene>
         <!--Rate-->
         <scene sceneID="Rate-RScn-001">
@@ -53,15 +281,27 @@
                 <viewControllerPlaceholder storyboardName="Rate" id="Rate-Ref-001" sceneMemberID="viewController"/>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Rate-RFR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="600" y="0"/>
+            <point key="canvasLocation" x="600" y="0.0"/>
         </scene>
     </scenes>
     <resources>
         <namedColor name="Background">
             <color red="0.96078431372549022" green="0.95294117647058818" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="Card">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Fill">
+            <color red="0.92549019607843142" green="0.9137254901960784" blue="0.88627450980392153" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="OnAccent">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </namedColor>
         <namedColor name="TextPrimary">
             <color red="0.086274509803921567" green="0.094117647058823528" blue="0.10980392156862745" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.29803921568627451" green="0.32156862745098042" blue="0.36078431372549019" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>
