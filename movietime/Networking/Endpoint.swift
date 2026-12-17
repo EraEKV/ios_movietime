@@ -9,6 +9,7 @@ import Foundation
 enum Endpoint {
     case popular(MediaKind, page: Int)
     case search(MediaKind, query: String, page: Int)
+    case details(MediaKind, id: Int)
 
     private var path: String {
         switch self {
@@ -16,6 +17,8 @@ enum Endpoint {
             return "/\(kind.apiPath)/popular"
         case .search(let kind, _, _):
             return "/search/\(kind.apiPath)"
+        case .details(let kind, let id):
+            return "/\(kind.apiPath)/\(id)"
         }
     }
 
@@ -28,6 +31,8 @@ enum Endpoint {
                 URLQueryItem(name: "query", value: query),
                 URLQueryItem(name: "page", value: String(page))
             ]
+        case .details:
+            return []
         }
     }
 

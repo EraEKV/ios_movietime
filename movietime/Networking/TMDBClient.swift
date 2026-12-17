@@ -41,6 +41,15 @@ struct TMDBClient {
         fetchList(.search(kind, query: query, page: page), kind: kind, completion: completion)
     }
 
+    /// Full info for the detail screen: /movie/{id} or /tv/{id}.
+    func fetchDetails(
+        kind: MediaKind,
+        id: Int,
+        completion: @escaping (Result<MediaDetails, APIError>) -> Void
+    ) {
+        request(.details(kind, id: id), as: MediaDetails.self, completion: completion)
+    }
+
     // MARK: - Private
 
     /// Movies and series come back as different JSON, so the kind picks the type to decode.
