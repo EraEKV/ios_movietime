@@ -118,6 +118,31 @@
                                                     </label>
                                                 </subviews>
                                             </stackView>
+                                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrS-001" userLabel="Trailer Stack">
+                                                <rect key="frame" x="0.0" y="322" width="361" height="235"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Trailer" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrH-001">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
+                                                        <accessibility key="accessibilityConfiguration">
+                                                            <accessibilityTraits key="traits" header="YES"/>
+                                                        </accessibility>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                                        <color key="textColor" name="TextPrimary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <wkWebView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrW-001" userLabel="Trailer Player">
+                                                        <rect key="frame" x="0.0" y="32" width="361" height="203"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" secondItem="Det-TrW-001" secondAttribute="height" multiplier="16:9" id="Det-TrA-001"/>
+                                                        </constraints>
+                                                        <wkWebViewConfiguration key="configuration" allowsInlineMediaPlayback="YES">
+                                                            <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" audio="YES" video="YES"/>
+                                                            <wkPreferences key="preferences"/>
+                                                        </wkWebViewConfiguration>
+                                                    </wkWebView>
+                                                </subviews>
+                                            </stackView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Card-001" userLabel="Rating Card">
                                                 <rect key="frame" x="0.0" y="322.66666666666674" width="361" height="1000"/>
                                                 <subviews>
@@ -184,7 +209,7 @@
                                                     <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Load-001" userLabel="Loading View">
                                                         <rect key="frame" x="0.0" y="32" width="361" height="20"/>
                                                         <subviews>
-                                                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Spin-001">
+                                                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Spin-001">
                                                                 <rect key="frame" x="0.0" y="0.0" width="20" height="20"/>
                                                             </activityIndicatorView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading details…" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-LdLb-001">
@@ -268,6 +293,8 @@
                         <outlet property="subtitleLabel" destination="Det-Sub-001" id="Det-OSb-001"/>
                         <outlet property="taglineLabel" destination="Det-Tag-001" id="Det-OTg-001"/>
                         <outlet property="titleLabel" destination="Det-Ttl-001" id="Det-OTt-001"/>
+                        <outlet property="trailerView" destination="Det-TrS-001" id="Det-OTrS-001"/>
+                        <outlet property="trailerWebView" destination="Det-TrW-001" id="Det-OTrW-001"/>
                         <outlet property="votesLabel" destination="Det-Vts-001" id="Det-OVt-001"/>
                     </connections>
                 </viewController>

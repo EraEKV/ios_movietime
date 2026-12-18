@@ -5,6 +5,7 @@
 
 import Kingfisher
 import UIKit
+import WebKit
 
 /// Screen 2: full info about one movie or series, and the user's own rating.
 ///
@@ -30,6 +31,9 @@ final class DetailViewController: UIViewController {
     @IBOutlet private weak var genresLabel: UILabel!
     @IBOutlet private weak var taglineLabel: UILabel!
     @IBOutlet private weak var overviewLabel: UILabel!
+
+    @IBOutlet private weak var trailerView: UIStackView!
+    @IBOutlet private weak var trailerWebView: WKWebView!
 
     @IBOutlet private weak var ratingCardView: UIView!
     @IBOutlet private weak var ratingSummaryLabel: UILabel!
@@ -60,6 +64,10 @@ final class DetailViewController: UIViewController {
         posterImageView.layer.cornerRadius = 10
         badgeView.layer.cornerRadius = 6
         ratingCardView.layer.cornerRadius = 12
+        trailerWebView.layer.cornerRadius = 12
+        trailerWebView.clipsToBounds = true
+        // The player fits the view; scrolling it would fight with the page's own scroll.
+        trailerWebView.scrollView.isScrollEnabled = false
 
         guard let item else { return }
         showBasicInfo(of: item)
@@ -128,6 +136,7 @@ final class DetailViewController: UIViewController {
         loadingView.isHidden = true
         errorView.isHidden = true
         factsLabel.isHidden = true
+        trailerView.isHidden = true
         activityIndicator.stopAnimating()
 
         switch state {
@@ -162,6 +171,16 @@ final class DetailViewController: UIViewController {
 
         factsLabel.text = details.factsText
         factsLabel.isHidden = details.factsText == nil
+
+        showTrailer(details.trailer)
+    }
+
+    /// Loads the YouTube player into the "Trailer" section, or keeps it hidden
+    /// when TMDB has no trailer for this item.
+    private func showTrailer(_ trailer: Video?) {
+        guard let trailer, let request = YouTube.playerRequest(for: trailer) else { return }
+        trailerView.isHidden = false
+        trailerWebView.load(request)
     }
 
     /// "2024 · Movie · 2h 10m". The length is added once the details have loaded.

@@ -19,6 +19,8 @@ struct MediaDetails: Decodable {
     let voteCount: Int
     let status: String?
     let genres: [Genre]
+    /// Comes in the same answer thanks to `append_to_response=videos`.
+    let videos: VideoList?
 
     // Movies only
     let runtime: Int?
@@ -37,6 +39,7 @@ struct MediaDetails: Decodable {
         case voteCount = "vote_count"
         case status
         case genres
+        case videos
         case runtime
         case numberOfSeasons = "number_of_seasons"
         case numberOfEpisodes = "number_of_episodes"
@@ -80,6 +83,15 @@ extension MediaDetails {
     var votesText: String {
         let number = NumberFormatter.localizedString(from: NSNumber(value: voteCount), number: .decimal)
         return "\(number) votes on TMDB"
+    }
+
+    /// The video to show in the "Trailer" section: an official YouTube trailer if there is one,
+    /// otherwise any YouTube trailer, otherwise a teaser. nil hides the section.
+    var trailer: Video? {
+        let youTube = (videos?.results ?? []).filter { $0.site == "YouTube" }
+        return youTube.first { $0.type == "Trailer" && $0.official == true }
+            ?? youTube.first { $0.type == "Trailer" }
+            ?? youTube.first { $0.type == "Teaser" }
     }
 
     /// Lines for the "Details" section, only for the facts TMDB actually sent.

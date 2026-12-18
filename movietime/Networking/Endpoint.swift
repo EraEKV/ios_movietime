@@ -32,7 +32,8 @@ enum Endpoint {
                 URLQueryItem(name: "page", value: String(page))
             ]
         case .details:
-            return []
+            // Trailers come in the same request instead of a second call to /videos.
+            return [URLQueryItem(name: "append_to_response", value: "videos")]
         }
     }
 
