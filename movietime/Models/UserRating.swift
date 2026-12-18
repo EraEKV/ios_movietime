@@ -25,7 +25,7 @@ enum WatchStatus: Int, Codable, CaseIterable {
 /// A struct: it is plain data that is copied around, it has no identity.
 struct UserRating: Codable, Equatable {
     var status: WatchStatus
-    /// 1...10, the Rate screen's slider.
+    /// 1...10, the stars on the Rate screen.
     var score: Int
     var recommends: Bool
     var note: String
