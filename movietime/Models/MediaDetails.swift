@@ -26,13 +26,19 @@ struct MediaDetails: Decodable {
     /// puts `imdb_id` at the top level; `external_ids` is the one key that works for
     /// both movies and series.
     let externalIDs: ExternalIDs?
+    /// ISO 639-1 code of the original language: "en", "ko".
+    let originalLanguage: String?
 
     // Movies only
     let runtime: Int?
+    /// "2024-09-12", or "" when unknown.
+    let releaseDate: String?
 
     // Series only
     let numberOfSeasons: Int?
     let numberOfEpisodes: Int?
+    /// "2008-01-20", or "" when unknown.
+    let firstAirDate: String?
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -46,9 +52,12 @@ struct MediaDetails: Decodable {
         case genres
         case videos
         case externalIDs = "external_ids"
+        case originalLanguage = "original_language"
         case runtime
+        case releaseDate = "release_date"
         case numberOfSeasons = "number_of_seasons"
         case numberOfEpisodes = "number_of_episodes"
+        case firstAirDate = "first_air_date"
     }
 }
 
@@ -118,18 +127,60 @@ extension MediaDetails {
             ?? youTube.first { $0.type == "Teaser" }
     }
 
-    /// Lines for the "Details" section, only for the facts TMDB actually sent.
-    var factsText: String? {
-        var lines: [String] = []
-        if let status, !status.isEmpty {
-            lines.append("Status: \(status)")
+    /// Rows of the "Details" card, only for the facts TMDB actually sent.
+    /// The length is not repeated here: it is already in the subtitle under the title.
+    var facts: [Fact] {
+        var facts: [Fact] = []
+        if let date = Self.displayDate(releaseDate) {
+            facts.append(Fact(title: "Release date", value: date))
         }
-        if let lengthText {
-            lines.append("Length: \(lengthText)")
+        if let date = Self.displayDate(firstAirDate) {
+            facts.append(Fact(title: "First aired", value: date))
+        }
+        if let status, !status.isEmpty {
+            facts.append(Fact(title: "Status", value: status))
         }
         if let numberOfEpisodes, numberOfEpisodes > 0 {
-            lines.append("Episodes: \(numberOfEpisodes)")
+            facts.append(Fact(title: "Episodes", value: String(numberOfEpisodes)))
         }
-        return lines.isEmpty ? nil : lines.joined(separator: "\n")
+        if let language = Self.languageName(originalLanguage) {
+            facts.append(Fact(title: "Language", value: language))
+        }
+        return facts
     }
+
+    // MARK: - Formatting
+
+    /// TMDB dates come as "2024-09-12".
+    private static let apiDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter
+    }()
+
+    /// "Sep 12, 2024", in English like the rest of the app.
+    private static let displayDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.dateStyle = .medium
+        return formatter
+    }()
+
+    private static func displayDate(_ apiDate: String?) -> String? {
+        guard let apiDate, let date = apiDateFormatter.date(from: apiDate) else { return nil }
+        return displayDateFormatter.string(from: date)
+    }
+
+    /// "en" → "English", "ko" → "Korean".
+    private static func languageName(_ code: String?) -> String? {
+        guard let code, !code.isEmpty else { return nil }
+        return Locale(identifier: "en_US").localizedString(forLanguageCode: code)
+    }
+}
+
+/// One row of the "Details" card: "Status" – "Released".
+struct Fact {
+    let title: String
+    let value: String
 }

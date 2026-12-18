@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Det-VC-001">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Det-VC-001">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,7 +21,7 @@
                                 <rect key="frame" x="0.0" y="172" width="393" height="680"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Stk-001" userLabel="Content Stack">
-                                        <rect key="frame" x="16" y="16" width="361" height="1398.6666666666667"/>
+                                        <rect key="frame" x="16" y="16" width="361" height="1466.6666666666667"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Hdr-001" userLabel="Header Stack">
                                                 <rect key="frame" x="0.0" y="0.0" width="361" height="180"/>
@@ -92,27 +93,83 @@
                                                     </stackView>
                                                 </subviews>
                                             </stackView>
-                                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-WBtn-001" userLabel="Watch Button">
-                                                <rect key="frame" x="0.0" y="204" width="361" height="44"/>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Card-001" userLabel="Rate Card">
+                                                <rect key="frame" x="0.0" y="204" width="361" height="72"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcRow-001" userLabel="Rate Card Row">
+                                                        <rect key="frame" x="16" y="16" width="329" height="40"/>
+                                                        <subviews>
+                                                            <imageView opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcIc-001" userLabel="Rate Icon">
+                                                                <rect key="frame" x="0.0" y="8" width="24" height="24"/>
+                                                                <color key="tintColor" name="TextPrimary"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="Det-RcIcW-001"/>
+                                                                    <constraint firstAttribute="height" constant="24" id="Det-RcIcH-001"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcTxt-001" userLabel="Rate Text">
+                                                                <rect key="frame" x="36" y="0.0" width="269" height="40"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Rate this movie" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcT-001">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="269" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                        <color key="textColor" name="TextPrimary"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Add a score, status and a note" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcS-001">
+                                                                        <rect key="frame" x="0.0" y="22" width="269" height="18"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                        <color key="textColor" name="TextSecondary"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <imageView opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RcCh-001" userLabel="Chevron">
+                                                                <rect key="frame" x="317" y="6" width="12" height="28"/>
+                                                                <color key="tintColor" name="TextSecondary"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="12" id="Det-RcChW-001"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" name="Card"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="44" id="Det-WBH-001"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Det-RcRow-001" secondAttribute="bottom" constant="16" id="Det-RcB-001"/>
+                                                    <constraint firstItem="Det-RcRow-001" firstAttribute="leading" secondItem="Det-Card-001" secondAttribute="leading" constant="16" id="Det-RcL-001"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Det-RcRow-001" secondAttribute="trailing" constant="16" id="Det-RcR-001"/>
+                                                    <constraint firstItem="Det-RcRow-001" firstAttribute="top" secondItem="Det-Card-001" secondAttribute="top" constant="16" id="Det-RcT2-001"/>
                                                 </constraints>
-                                                <state key="normal" title="Watch"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Watch">
-                                                    <color key="baseForegroundColor" name="OnAccent"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <action selector="watchTapped:" destination="Det-VC-001" eventType="touchUpInside" id="Det-AWt-001"/>
-                                                </connections>
-                                            </button>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tagline" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Tag-001">
-                                                <rect key="frame" x="0.0" y="204" width="361" height="19.333333333333343"/>
-                                                <fontDescription key="fontDescription" type="italicSystem" pointSize="16"/>
-                                                <color key="textColor" name="TextSecondary"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
+                                            </view>
+                                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" alignment="fill" distribution="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Det-BtnRow-001" userLabel="Button Row">
+                                                <rect key="frame" x="0.0" y="292" width="361" height="48"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-WBtn-001" userLabel="Watch Movie Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="245" height="48"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="48" id="Det-WBH-001"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Watch movie"/>
+                                                        <buttonConfiguration key="configuration" style="filled" title="Watch movie">
+                                                            <color key="baseForegroundColor" name="OnAccent"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="watchTapped:" destination="Det-VC-001" eventType="touchUpInside" id="Det-AWt-001"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TBtn-001" userLabel="Trailer Button">
+                                                        <rect key="frame" x="257" y="0.0" width="104" height="48"/>
+                                                        <state key="normal" title="Trailer"/>
+                                                        <buttonConfiguration key="configuration" style="tinted" title="Trailer"/>
+                                                        <connections>
+                                                            <action selector="trailerTapped:" destination="Det-VC-001" eventType="touchUpInside" id="Det-ATr-001"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-OvS-001" userLabel="Overview Stack">
-                                                <rect key="frame" x="0.0" y="247.33333333333334" width="361" height="51.333333333333343"/>
+                                                <rect key="frame" x="0.0" y="315.33333333333331" width="361" height="51.333333333333314"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Overview" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-OvH-001">
                                                         <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
@@ -123,92 +180,22 @@
                                                         <color key="textColor" name="TextPrimary"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tagline" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Tag-001">
+                                                        <rect key="frame" x="0.0" y="32" width="361" height="19"/>
+                                                        <fontDescription key="fontDescription" type="italicSystem" pointSize="16"/>
+                                                        <color key="textColor" name="TextSecondary"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Overview text" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Ovw-001">
-                                                        <rect key="frame" x="0.0" y="32" width="361" height="19.333333333333329"/>
+                                                        <rect key="frame" x="0.0" y="32.000000000000057" width="361" height="19.333333333333329"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                         <color key="textColor" name="TextPrimary"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                 </subviews>
                                             </stackView>
-                                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrS-001" userLabel="Trailer Stack">
-                                                <rect key="frame" x="0.0" y="322" width="361" height="235"/>
-                                                <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Trailer" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrH-001">
-                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
-                                                        <accessibility key="accessibilityConfiguration">
-                                                            <accessibilityTraits key="traits" header="YES"/>
-                                                        </accessibility>
-                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
-                                                        <color key="textColor" name="TextPrimary"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <wkWebView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-TrW-001" userLabel="Trailer Player">
-                                                        <rect key="frame" x="0.0" y="32" width="361" height="203"/>
-                                                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" secondItem="Det-TrW-001" secondAttribute="height" multiplier="16:9" id="Det-TrA-001"/>
-                                                        </constraints>
-                                                        <wkWebViewConfiguration key="configuration" allowsInlineMediaPlayback="YES">
-                                                            <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" audio="YES" video="YES"/>
-                                                            <wkPreferences key="preferences"/>
-                                                        </wkWebViewConfiguration>
-                                                    </wkWebView>
-                                                </subviews>
-                                            </stackView>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Card-001" userLabel="Rating Card">
-                                                <rect key="frame" x="0.0" y="322.66666666666674" width="361" height="1000"/>
-                                                <subviews>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrS-001" userLabel="Rating Card Stack">
-                                                        <rect key="frame" x="16" y="15.999999999999943" width="329" height="968"/>
-                                                        <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your rating" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrH-001">
-                                                                <rect key="frame" x="0.0" y="0.0" width="329" height="862.66666666666663"/>
-                                                                <accessibility key="accessibilityConfiguration">
-                                                                    <accessibilityTraits key="traits" header="YES"/>
-                                                                </accessibility>
-                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
-                                                                <color key="textColor" name="TextPrimary"/>
-                                                                <nil key="highlightedColor"/>
-                                                            </label>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Not rated yet" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrSm-001">
-                                                                <rect key="frame" x="0.0" y="870.66666666666663" width="329" height="19.333333333333371"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                                                <color key="textColor" name="TextPrimary"/>
-                                                                <nil key="highlightedColor"/>
-                                                            </label>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Note" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-CrN-001">
-                                                                <rect key="frame" x="0.0" y="898.00000000000011" width="329" height="18"/>
-                                                                <fontDescription key="fontDescription" type="italicSystem" pointSize="15"/>
-                                                                <color key="textColor" name="TextSecondary"/>
-                                                                <nil key="highlightedColor"/>
-                                                            </label>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-RBtn-001">
-                                                                <rect key="frame" x="0.0" y="924.00000000000011" width="329" height="44"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="height" constant="44" id="Det-RBH-001"/>
-                                                                </constraints>
-                                                                <state key="normal" title="Rate"/>
-                                                                <buttonConfiguration key="configuration" style="filled" title="Rate">
-                                                                    <color key="baseForegroundColor" name="OnAccent"/>
-                                                                </buttonConfiguration>
-                                                                <connections>
-                                                                    <segue destination="Rate-Ref-001" kind="presentation" identifier="showRate" id="Det-SgR-001"/>
-                                                                </connections>
-                                                            </button>
-                                                        </subviews>
-                                                    </stackView>
-                                                </subviews>
-                                                <color key="backgroundColor" name="Card"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="bottom" secondItem="Det-CrS-001" secondAttribute="bottom" constant="16" id="Det-CrB-001"/>
-                                                    <constraint firstItem="Det-CrS-001" firstAttribute="leading" secondItem="Det-Card-001" secondAttribute="leading" constant="16" id="Det-CrL-001"/>
-                                                    <constraint firstAttribute="trailing" secondItem="Det-CrS-001" secondAttribute="trailing" constant="16" id="Det-CrR-001"/>
-                                                    <constraint firstItem="Det-CrS-001" firstAttribute="top" secondItem="Det-Card-001" secondAttribute="top" constant="16" id="Det-CrT-001"/>
-                                                </constraints>
-                                            </view>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Det-DtS-001" userLabel="Details Stack">
-                                                <rect key="frame" x="0.0" y="1346.6666666666667" width="361" height="52"/>
+                                                <rect key="frame" x="0.0" y="1414.6666666666667" width="361" height="52"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Details" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-DtH-001">
                                                         <rect key="frame" x="0.0" y="0.0" width="361" height="24"/>
@@ -255,12 +242,21 @@
                                                             </button>
                                                         </subviews>
                                                     </stackView>
-                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Status: Released" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Fct-001">
-                                                        <rect key="frame" x="0.0" y="52" width="361" height="0.0"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                        <color key="textColor" name="TextPrimary"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
+                                                    <view hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Fct-001" userLabel="Facts Card">
+                                                        <rect key="frame" x="0.0" y="32" width="361" height="44"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Det-FcS-001" userLabel="Facts Stack">
+                                                                <rect key="frame" x="0.0" y="0.0" width="361" height="44"/>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="Card"/>
+                                                        <constraints>
+                                                            <constraint firstItem="Det-FcS-001" firstAttribute="top" secondItem="Det-Fct-001" secondAttribute="top" id="Det-FcT-001"/>
+                                                            <constraint firstItem="Det-FcS-001" firstAttribute="leading" secondItem="Det-Fct-001" secondAttribute="leading" id="Det-FcL-001"/>
+                                                            <constraint firstAttribute="trailing" secondItem="Det-FcS-001" secondAttribute="trailing" id="Det-FcR-001"/>
+                                                            <constraint firstAttribute="bottom" secondItem="Det-FcS-001" secondAttribute="bottom" id="Det-FcB-001"/>
+                                                        </constraints>
+                                                    </view>
                                                 </subviews>
                                             </stackView>
                                         </subviews>
@@ -293,24 +289,26 @@
                         <outlet property="badgeView" destination="Det-Bdg-001" id="Det-OBd-001"/>
                         <outlet property="errorLabel" destination="Det-ErLb-001" id="Det-OEl-001"/>
                         <outlet property="errorView" destination="Det-Err-001" id="Det-OEv-001"/>
-                        <outlet property="factsLabel" destination="Det-Fct-001" id="Det-OFc-001"/>
+                        <outlet property="factsCardView" destination="Det-Fct-001" id="Det-OFc-001"/>
+                        <outlet property="factsStack" destination="Det-FcS-001" id="Det-OFcS-001"/>
                         <outlet property="genresLabel" destination="Det-Gnr-001" id="Det-OGn-001"/>
                         <outlet property="loadingView" destination="Det-Load-001" id="Det-OLv-001"/>
                         <outlet property="overviewLabel" destination="Det-Ovw-001" id="Det-OOv-001"/>
                         <outlet property="posterImageView" destination="Det-Pst-001" id="Det-OPs-001"/>
-                        <outlet property="rateButton" destination="Det-RBtn-001" id="Det-ORb-001"/>
+                        <outlet property="buttonRow" destination="Det-BtnRow-001" id="Det-OBRw-001"/>
+                        <outlet property="rateChevronView" destination="Det-RcCh-001" id="Det-ORcC-001"/>
+                        <outlet property="rateIconView" destination="Det-RcIc-001" id="Det-ORcI-001"/>
+                        <outlet property="rateSubtitleLabel" destination="Det-RcS-001" id="Det-ORcS-001"/>
+                        <outlet property="rateTitleLabel" destination="Det-RcT-001" id="Det-ORcT-001"/>
                         <outlet property="ratingCardView" destination="Det-Card-001" id="Det-OCd-001"/>
-                        <outlet property="ratingNoteLabel" destination="Det-CrN-001" id="Det-ORn-001"/>
-                        <outlet property="ratingSummaryLabel" destination="Det-CrSm-001" id="Det-ORs-001"/>
                         <outlet property="scoreLabel" destination="Det-Scr-Lbl" id="Det-OSc-001"/>
                         <outlet property="subtitleLabel" destination="Det-Sub-001" id="Det-OSb-001"/>
                         <outlet property="taglineLabel" destination="Det-Tag-001" id="Det-OTg-001"/>
                         <outlet property="titleLabel" destination="Det-Ttl-001" id="Det-OTt-001"/>
-                        <outlet property="trailerView" destination="Det-TrS-001" id="Det-OTrS-001"/>
-                        <outlet property="trailerWebView" destination="Det-TrW-001" id="Det-OTrW-001"/>
+                        <outlet property="trailerButton" destination="Det-TBtn-001" id="Det-OTBt-001"/>
                         <outlet property="votesLabel" destination="Det-Vts-001" id="Det-OVt-001"/>
-                        <outlet property="trailerHeaderLabel" destination="Det-TrH-001" id="Det-OTrH-001"/>
                         <outlet property="watchButton" destination="Det-WBtn-001" id="Det-OWBt-001"/>
+                        <segue destination="Rate-Ref-001" kind="presentation" identifier="showRate" id="Det-SgMan-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Det-FR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
