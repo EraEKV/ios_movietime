@@ -92,6 +92,19 @@
                                                     </stackView>
                                                 </subviews>
                                             </stackView>
+                                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Det-WBtn-001" userLabel="Watch Button">
+                                                <rect key="frame" x="0.0" y="204" width="361" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="Det-WBH-001"/>
+                                                </constraints>
+                                                <state key="normal" title="Watch"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Watch">
+                                                    <color key="baseForegroundColor" name="OnAccent"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="watchTapped:" destination="Det-VC-001" eventType="touchUpInside" id="Det-AWt-001"/>
+                                                </connections>
+                                            </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tagline" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Det-Tag-001">
                                                 <rect key="frame" x="0.0" y="204" width="361" height="19.333333333333343"/>
                                                 <fontDescription key="fontDescription" type="italicSystem" pointSize="16"/>
@@ -296,6 +309,8 @@
                         <outlet property="trailerView" destination="Det-TrS-001" id="Det-OTrS-001"/>
                         <outlet property="trailerWebView" destination="Det-TrW-001" id="Det-OTrW-001"/>
                         <outlet property="votesLabel" destination="Det-Vts-001" id="Det-OVt-001"/>
+                        <outlet property="trailerHeaderLabel" destination="Det-TrH-001" id="Det-OTrH-001"/>
+                        <outlet property="watchButton" destination="Det-WBtn-001" id="Det-OWBt-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Det-FR-001" userLabel="First Responder" sceneMemberID="firstResponder"/>

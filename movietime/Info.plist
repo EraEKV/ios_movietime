@@ -4,6 +4,8 @@
 <dict>
 	<key>TMDBAccessToken</key>
 	<string>$(TMDB_ACCESS_TOKEN)</string>
+	<key>KinopoiskAPIKey</key>
+	<string>$(KINOPOISK_API_KEY)</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

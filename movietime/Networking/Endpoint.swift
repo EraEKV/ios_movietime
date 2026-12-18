@@ -32,8 +32,9 @@ enum Endpoint {
                 URLQueryItem(name: "page", value: String(page))
             ]
         case .details:
-            // Trailers come in the same request instead of a second call to /videos.
-            return [URLQueryItem(name: "append_to_response", value: "videos")]
+            // Trailers and the IMDb id come in the same request instead of extra calls
+            // to /videos and /external_ids. The IMDb id is what the Kinopoisk lookup needs.
+            return [URLQueryItem(name: "append_to_response", value: "videos,external_ids")]
         }
     }
 

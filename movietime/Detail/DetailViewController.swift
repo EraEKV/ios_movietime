@@ -33,7 +33,10 @@ final class DetailViewController: UIViewController {
     @IBOutlet private weak var overviewLabel: UILabel!
 
     @IBOutlet private weak var trailerView: UIStackView!
+    @IBOutlet private weak var trailerHeaderLabel: UILabel!
     @IBOutlet private weak var trailerWebView: WKWebView!
+
+    @IBOutlet private weak var watchButton: UIButton!
 
     @IBOutlet private weak var ratingCardView: UIView!
     @IBOutlet private weak var ratingSummaryLabel: UILabel!
@@ -56,6 +59,13 @@ final class DetailViewController: UIViewController {
 
     private let client = TMDBClient()
     private let ratingStore = RatingStore()
+
+    /// The item's IMDb id, kept from the loaded details so the "Watch" button can use it
+    /// to look up the Kinopoisk id. nil until the details arrive.
+    private var imdbID: String?
+
+    /// True while the player is being set up or shown, so a second tap does nothing.
+    private var isWatching = false
 
     // MARK: - Lifecycle
 
@@ -137,6 +147,7 @@ final class DetailViewController: UIViewController {
         errorView.isHidden = true
         factsLabel.isHidden = true
         trailerView.isHidden = true
+        watchButton.isHidden = true
         activityIndicator.stopAnimating()
 
         switch state {
@@ -172,7 +183,15 @@ final class DetailViewController: UIViewController {
         factsLabel.text = details.factsText
         factsLabel.isHidden = details.factsText == nil
 
+        imdbID = details.imdbID
         showTrailer(details.trailer)
+
+        // The "Watch" button appears once the details are in; the player itself is only
+        // fetched when it is tapped.
+        isWatching = false
+        watchButton.isHidden = false
+        setWatchButtonTitle("Watch")
+        watchButton.isEnabled = true
     }
 
     /// Loads the YouTube player into the "Trailer" section, or keeps it hidden
@@ -180,7 +199,48 @@ final class DetailViewController: UIViewController {
     private func showTrailer(_ trailer: Video?) {
         guard let trailer, let request = YouTube.playerRequest(for: trailer) else { return }
         trailerView.isHidden = false
+        trailerHeaderLabel.text = "Trailer"
         trailerWebView.load(request)
+    }
+
+    // MARK: - Watch
+
+    /// "Watch" tapped: finds the Kinopoisk id (API by IMDb id, then Wikidata), and when
+    /// there is one, plays the full movie in place of the trailer. The button shows the
+    /// progress and, if nothing is found, says so instead.
+    @IBAction private func watchTapped(_ sender: UIButton) {
+        guard let item, !isWatching else { return }
+        isWatching = true
+        watchButton.isEnabled = false
+        setWatchButtonTitle("Searching…")
+
+        Kinopoisk.findID(kind: item.kind, tmdbID: item.id, imdbID: imdbID) { [weak self] kpId in
+            guard let self,
+                  // The screen may have moved on to another item by the time this returns.
+                  self.item?.id == item.id, self.item?.kind == item.kind else {
+                return
+            }
+            guard let kpId, let url = Kinopoisk.playerURL(kpId: kpId) else {
+                // Nothing found: let the user try again later.
+                self.isWatching = false
+                self.watchButton.isEnabled = true
+                self.setWatchButtonTitle("Not available")
+                return
+            }
+            self.playMovie(at: url)
+        }
+    }
+
+    /// Swaps the trailer section over to the full-movie player and hides the button.
+    private func playMovie(at url: URL) {
+        trailerView.isHidden = false
+        trailerHeaderLabel.text = "Watch"
+        trailerWebView.load(URLRequest(url: url))
+        watchButton.isHidden = true
+    }
+
+    private func setWatchButtonTitle(_ title: String) {
+        watchButton.configuration?.title = title
     }
 
     /// "2024 · Movie · 2h 10m". The length is added once the details have loaded.

@@ -21,6 +21,11 @@ struct MediaDetails: Decodable {
     let genres: [Genre]
     /// Comes in the same answer thanks to `append_to_response=videos`.
     let videos: VideoList?
+    /// Comes in the same answer thanks to `append_to_response=external_ids`.
+    /// Holds the IMDb id, which the Kinopoisk lookup needs. For movies TMDB also
+    /// puts `imdb_id` at the top level; `external_ids` is the one key that works for
+    /// both movies and series.
+    let externalIDs: ExternalIDs?
 
     // Movies only
     let runtime: Int?
@@ -40,6 +45,7 @@ struct MediaDetails: Decodable {
         case status
         case genres
         case videos
+        case externalIDs = "external_ids"
         case runtime
         case numberOfSeasons = "number_of_seasons"
         case numberOfEpisodes = "number_of_episodes"
@@ -49,6 +55,24 @@ struct MediaDetails: Decodable {
 struct Genre: Decodable {
     let id: Int
     let name: String
+}
+
+/// The `external_ids` block: ids for this title on other databases. Only IMDb is used.
+struct ExternalIDs: Decodable {
+    let imdbID: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case imdbID = "imdb_id"
+    }
+}
+
+extension MediaDetails {
+    /// The IMDb id ("tt0133093"), or nil when TMDB has none. Used to find the title
+    /// on Kinopoisk. TMDB sends an empty string when it is unknown.
+    var imdbID: String? {
+        guard let id = externalIDs?.imdbID, !id.isEmpty else { return nil }
+        return id
+    }
 }
 
 // MARK: - Text for the detail screen
