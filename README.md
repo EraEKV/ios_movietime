@@ -35,17 +35,9 @@ instead of crashing.
 
 ## Screenshots
 
-| Catalog | Loading | Error |
-|---|---|---|
-| ![Catalog](docs/screenshots/catalog.png) | ![Loading](docs/screenshots/loading.png) | ![Error](docs/screenshots/error.png) |
-
-| Search | Detail | Rate |
-|---|---|---|
-| ![Search](docs/screenshots/search.png) | ![Detail](docs/screenshots/detail.png) | ![Rate](docs/screenshots/rate.png) |
-
-| Trailer |
-|---|
-| ![Trailer](docs/screenshots/trailer.png) |
+| Catalog | Detail | Rate | Trailer |
+|---|---|---|---|
+| <img src="docs/screenshots/catalog.jpg" width="200"> | <img src="docs/screenshots/detail.jpg" width="200"> | <img src="docs/screenshots/rate.jpg" width="200"> | <img src="docs/screenshots/trailer.jpg" width="200"> |
 
 ## Screens
 
