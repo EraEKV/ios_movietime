@@ -24,7 +24,8 @@ final class RateViewController: UIViewController {
     @IBOutlet private weak var itemTitleLabel: UILabel!
     @IBOutlet private weak var statusControl: UISegmentedControl!
     @IBOutlet private weak var scoreValueLabel: UILabel!
-    @IBOutlet private weak var scoreSlider: UISlider!
+    /// Ten star buttons, tagged 1...10 in the storyboard: a star's tag is the score it gives.
+    @IBOutlet private var starButtons: [UIButton]!
     @IBOutlet private weak var noteTextField: UITextField!
     @IBOutlet private weak var recommendSwitch: UISwitch!
     @IBOutlet private weak var removeButton: UIButton!
@@ -36,10 +37,18 @@ final class RateViewController: UIViewController {
     /// nil when the item has not been rated yet: the form starts from `UserRating.initial`.
     var existingRating: UserRating?
 
+    /// The score the stars show right now, 1...10.
+    private var score = UserRating.initial.score
+
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Save is a filled UIButton (set in Rate.storyboard). On iOS 26 the bar puts
+        // its glass behind it and tints the title, so the button's own look is kept.
+        if #available(iOS 26.0, *) {
+            navigationItem.rightBarButtonItem?.hidesSharedBackground = true
+        }
         itemTitleLabel.text = itemTitle
         fill(with: existingRating ?? .initial)
         removeButton.isHidden = existingRating == nil
@@ -51,7 +60,7 @@ final class RateViewController: UIViewController {
         dismiss(animated: true)
     }
 
-    @IBAction private func saveTapped(_ sender: UIBarButtonItem) {
+    @IBAction private func saveTapped(_ sender: UIButton) {
         delegate?.rateViewController(self, didSave: currentRating)
         dismiss(animated: true)
     }
@@ -65,9 +74,9 @@ final class RateViewController: UIViewController {
         updateScoreRow()
     }
 
-    /// The slider moves smoothly; snap it to whole points 1...10.
-    @IBAction private func scoreChanged(_ sender: UISlider) {
-        sender.value = sender.value.rounded()
+    /// Tapping the 7th star gives 7/10: every star up to it lights up.
+    @IBAction private func starTapped(_ sender: UIButton) {
+        score = sender.tag
         updateScoreRow()
     }
 
@@ -81,7 +90,7 @@ final class RateViewController: UIViewController {
     private var currentRating: UserRating {
         UserRating(
             status: selectedStatus,
-            score: Int(scoreSlider.value),
+            score: score,
             recommends: recommendSwitch.isOn,
             note: (noteTextField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         )
@@ -89,16 +98,23 @@ final class RateViewController: UIViewController {
 
     private func fill(with rating: UserRating) {
         statusControl.selectedSegmentIndex = rating.status.rawValue
-        scoreSlider.value = Float(rating.score)
+        score = rating.score
         recommendSwitch.isOn = rating.recommends
         noteTextField.text = rating.note
         updateScoreRow()
     }
 
-    /// "Want to watch" has nothing to score yet, so the slider is turned off.
+    /// Fills the stars up to the score. "Want to watch" has nothing to score yet,
+    /// so the stars are turned off.
     private func updateScoreRow() {
         let rating = currentRating
-        scoreSlider.isEnabled = rating.hasScore
+        for star in starButtons {
+            let isFilled = rating.hasScore && star.tag <= rating.score
+            star.setImage(UIImage(systemName: isFilled ? "star.fill" : "star"), for: .normal)
+            star.isEnabled = rating.hasScore
+            star.accessibilityLabel = "\(star.tag) of 10"
+            star.accessibilityTraits = isFilled ? [.button, .selected] : .button
+        }
         scoreValueLabel.text = rating.hasScore ? rating.scoreText : "—"
     }
 }

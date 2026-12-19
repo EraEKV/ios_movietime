@@ -3,5 +3,6 @@
 // which is git-ignored. Copy Secrets.example.xcconfig to create it.
 
 TMDB_ACCESS_TOKEN =
+KINOPOISK_API_KEY =
 
 #include? "Secrets.xcconfig"
